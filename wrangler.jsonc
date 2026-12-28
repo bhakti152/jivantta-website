@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Must match the project name in the Cloudflare dashboard
+  "name": "jivantta-universal",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Quote requests are emailed to this address
+  "vars": { "QUOTE_EMAIL": "jivanttauniversal@gmail.com" },
+  "send_email": [{ "name": "EMAIL" }],
+  "observability": { "enabled": true }
+}
