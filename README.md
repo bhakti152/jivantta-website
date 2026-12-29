@@ -9,7 +9,7 @@ Upload everything in this folder to the top level of the repository, so that `wr
 ## 2. Connect the repository to Cloudflare
 
 1. In the Cloudflare dashboard, open **Workers & Pages**, then **Create application**, and choose **GitHub**.
-2. Pick this repository. Name the project `jivantta-universal`.
+2. Pick this repository. Name the project `jivantta-website`.
 3. Leave the build command empty. The deploy command is `npx wrangler deploy`.
 4. Select **Save and Deploy**. The site opens on a `workers.dev` address first.
 

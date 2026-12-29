@@ -9,6 +9,7 @@
   const menuButtons = $$('[data-menu]');
   const setMenu = (open) => {
     header.classList.toggle('mo', open);
+    document.documentElement.classList.toggle('menu-open', open);
     menuButtons.forEach((b) => b.setAttribute('aria-expanded', open));
   };
   menuButtons.forEach((b) => b.addEventListener('click', () => setMenu(!header.classList.contains('mo'))));
@@ -76,7 +77,7 @@
       x.textContent = chosen.length;
     });
     $$('[data-list]').forEach((x) => x.replaceChildren(...chosen.map(row)));
-    $$('[data-bar]').forEach((x) => {
+    $$('[data-bar], [data-box]').forEach((x) => {
       x.hidden = !chosen.length;
     });
     $$('.pc[data-name]').forEach((card) => {
@@ -115,7 +116,12 @@
       filter(group || 'all');
       if (group) range.scrollIntoView();
     };
-    $$('[data-filter]').forEach((b) => b.addEventListener('click', () => filter(b.dataset.filter)));
+    $$('[data-filter]').forEach((b) =>
+      b.addEventListener('click', () => {
+        filter(b.dataset.filter);
+        if (range.getBoundingClientRect().top < 0) range.scrollIntoView();
+      }),
+    );
     addEventListener('hashchange', fromLink);
     fromLink();
   }
